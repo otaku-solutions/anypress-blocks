@@ -4,7 +4,7 @@ Tags: popup, carousel, store locator, before and after, countdown
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.3
+Stable tag: 0.4.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,9 @@ The Map and Location Finder blocks use OpenStreetMap. Nothing is sent until a pa
 * "Near me" in the Location Finder uses the browser's own location feature. The position stays on the visitor's device and is not sent anywhere.
 
 == Changelog ==
+
+= 0.4.4 =
+* The demos load their files and photos from demo.anypress.site, so they start even when GitHub turns requests away.
 
 = 0.4.3 =
 * Every PHP file, the blocks manifest included, now stops when opened directly, as wordpress.org asks.
