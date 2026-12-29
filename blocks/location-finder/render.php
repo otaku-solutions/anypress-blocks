@@ -118,7 +118,7 @@ wp_interactivity_state(
 	)
 );
 
-$anypress_blocks_lf_wrapper = get_block_wrapper_attributes(
+$anypress_blocks_lf_wrapper    = get_block_wrapper_attributes(
 	array(
 		'data-wp-interactive' => 'anypress/location-finder',
 		'data-wp-context'     => wp_json_encode( $anypress_blocks_lf_context ),
