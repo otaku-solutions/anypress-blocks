@@ -55,3 +55,15 @@ jobs:
           printf '\nInstall: Plugins > Add New > Upload Plugin, and choose anypress-blocks.zip.\n\nSHA-256: `%s`\n' "$(cut -d' ' -f1 dist/SHA256SUMS)" >> notes.md
           gh release create "v$VERSION" dist/anypress-blocks.zip dist/SHA256SUMS \
             --target "$GITHUB_SHA" --title "AnyPress Blocks $VERSION" --notes-file notes.md
+
+  pins:
+    # Moves the pins of the repositories that install this release now, instead of at their next hourly Update pins.
+    name: Start pin updates
+    needs: release
+    permissions: {}
+    uses: otaku-solutions/anypress-api/.github/workflows/start-pin-updates.yml@main
+    with:
+      repositories: anypress-api anypress-plugins anypress-dashboard
+      client-id: ${{ vars.PINS_APP_CLIENT_ID }}
+    secrets:
+      PINS_APP_PRIVATE_KEY: ${{ secrets.PINS_APP_PRIVATE_KEY }}
