@@ -24,9 +24,9 @@ $anypress_blocks_map_aspect = in_array( $attributes['aspect'] ?? '', array( '16/
 $anypress_blocks_map_place  = '' !== ( $attributes['address'] ?? '' ) ? $attributes['address'] : __( 'Map', 'anypress-blocks' );
 
 // The box the embed shows: about three map tiles wide at this zoom, a little less tall.
-$anypress_blocks_map_dlon = 540 / pow( 2, $anypress_blocks_map_zoom );
-$anypress_blocks_map_dlat = $anypress_blocks_map_dlon * cos( deg2rad( $anypress_blocks_map_lat ) ) * 0.6;
-$anypress_blocks_map_src  = add_query_arg(
+$anypress_blocks_map_dlon       = 540 / pow( 2, $anypress_blocks_map_zoom );
+$anypress_blocks_map_dlat       = $anypress_blocks_map_dlon * cos( deg2rad( $anypress_blocks_map_lat ) ) * 0.6;
+$anypress_blocks_map_src        = add_query_arg(
 	array(
 		'bbox'   => implode(
 			',',
@@ -53,17 +53,23 @@ $anypress_blocks_map_directions = add_query_arg(
 $anypress_blocks_map_title = sprintf( __( 'Map of %s', 'anypress-blocks' ), $anypress_blocks_map_place );
 $anypress_blocks_map_ask   = ! empty( $attributes['askFirst'] );
 
-$anypress_blocks_map_wrapper = get_block_wrapper_attributes(
+$anypress_blocks_map_wrapper      = get_block_wrapper_attributes(
 	array(
 		'style' => '--anypress-map-aspect:' . $anypress_blocks_map_aspect,
 		'class' => $anypress_blocks_map_ask ? 'is-ask-first' : '',
+	)
+);
+$anypress_blocks_map_load_context = wp_interactivity_data_wp_context(
+	array(
+		'src'   => $anypress_blocks_map_src,
+		'title' => $anypress_blocks_map_title,
 	)
 );
 ?>
 <figure <?php echo $anypress_blocks_map_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<div class="wp-block-anypress-map__frame">
 		<?php if ( $anypress_blocks_map_ask ) : ?>
-		<button type="button" class="wp-block-anypress-map__load" data-src="<?php echo esc_url( $anypress_blocks_map_src ); ?>" data-wp-interactive="anypress/map" <?php echo wp_interactivity_data_wp_context( array( 'src' => $anypress_blocks_map_src, 'title' => $anypress_blocks_map_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by wp_interactivity_data_wp_context(). ?> data-wp-on--click="actions.load"><?php esc_html_e( 'Show the map', 'anypress-blocks' ); ?><small><?php esc_html_e( 'Loads a map from OpenStreetMap', 'anypress-blocks' ); ?></small></button>
+		<button type="button" class="wp-block-anypress-map__load" data-src="<?php echo esc_url( $anypress_blocks_map_src ); ?>" data-wp-interactive="anypress/map" <?php echo $anypress_blocks_map_load_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by wp_interactivity_data_wp_context(). ?> data-wp-on--click="actions.load"><?php esc_html_e( 'Show the map', 'anypress-blocks' ); ?><small><?php esc_html_e( 'Loads a map from OpenStreetMap', 'anypress-blocks' ); ?></small></button>
 		<?php else : ?>
 		<iframe src="<?php echo esc_url( $anypress_blocks_map_src ); ?>" title="<?php echo esc_attr( $anypress_blocks_map_title ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 		<?php endif; ?>

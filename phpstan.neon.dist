@@ -1,0 +1,8 @@
+# PHPStan for AnyPress Blocks, with WordPress's stubs. Run from tools/qa (composer install there first): composer stan
+parameters:
+    level: 5
+    phpVersion: 70400
+    paths:
+        - anypress-blocks.php
+        - includes
+        - blocks

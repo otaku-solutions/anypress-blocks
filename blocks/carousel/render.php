@@ -21,13 +21,13 @@ $anypress_blocks_carousel_dots     = ! empty( $attributes['dots'] ?? true );
 
 $anypress_blocks_carousel_wrapper = get_block_wrapper_attributes(
 	array(
-		'class'                => 'has-' . $anypress_blocks_carousel_per_view . '-per-view',
-		'style'                => '--anypress-carousel-per-view:' . $anypress_blocks_carousel_per_view,
-		'role'                 => 'region',
-		'aria-roledescription' => __( 'carousel', 'anypress-blocks' ),
-		'aria-label'           => $anypress_blocks_carousel_label,
-		'data-wp-interactive'  => 'anypress/carousel',
-		'data-wp-context'      => wp_json_encode(
+		'class'                           => 'has-' . $anypress_blocks_carousel_per_view . '-per-view',
+		'style'                           => '--anypress-carousel-per-view:' . $anypress_blocks_carousel_per_view,
+		'role'                            => 'region',
+		'aria-roledescription'            => __( 'carousel', 'anypress-blocks' ),
+		'aria-label'                      => $anypress_blocks_carousel_label,
+		'data-wp-interactive'             => 'anypress/carousel',
+		'data-wp-context'                 => wp_json_encode(
 			array(
 				'autoplay'   => $anypress_blocks_carousel_autoplay,
 				'dots'       => $anypress_blocks_carousel_dots,
@@ -37,12 +37,12 @@ $anypress_blocks_carousel_wrapper = get_block_wrapper_attributes(
 				'slideLabel' => __( '%1$s of %2$s', 'anypress-blocks' ),
 			)
 		),
-		'data-wp-init'         => 'callbacks.setUp',
-		'data-wp-on-async--mouseenter' => 'actions.pause',
-		'data-wp-on-async--mouseleave' => 'actions.resume',
-		'data-wp-on-async--focusin'=> 'actions.pause',
-		'data-wp-on-async--focusout' => 'actions.resume',
-		'data-wp-on-async--touchstart' => 'actions.pause',
+		'data-wp-init'                    => 'callbacks.setUp',
+		'data-wp-on-async--mouseenter'    => 'actions.pause',
+		'data-wp-on-async--mouseleave'    => 'actions.resume',
+		'data-wp-on-async--focusin'       => 'actions.pause',
+		'data-wp-on-async--focusout'      => 'actions.resume',
+		'data-wp-on-async--touchstart'    => 'actions.pause',
 		'data-wp-on-async-window--resize' => 'actions.resized',
 	)
 );

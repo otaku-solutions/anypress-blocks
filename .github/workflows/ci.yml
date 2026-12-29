@@ -43,6 +43,27 @@ jobs:
             dist/anypress-blocks.zip
             tests/shots/
 
+  code-checks:
+    # WordPress Coding Standards (security, translation, layout, PHP 7.4 compatibility) and PHPStan with WordPress's stubs.
+    name: Coding standards and PHPStan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Install the code check tools
+        working-directory: tools/qa
+        run: composer install --no-interaction --no-progress
+      - name: WordPress Coding Standards
+        working-directory: tools/qa
+        run: composer phpcs
+      - name: PHPStan
+        working-directory: tools/qa
+        run: composer stan
+
   plugin-check:
     # The same Plugin Check wordpress.org runs on a submission: every category, the directory checks
     # (plugin_repo) included and nothing excluded, on the zip the release builds.

@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$anypress_blocks_ba_image = static function ( $side, $class ) use ( $attributes ) {
+$anypress_blocks_ba_image = static function ( $side, $class_name ) use ( $attributes ) {
 	$id  = (int) ( $attributes[ $side . 'Id' ] ?? 0 );
 	$alt = (string) ( $attributes[ $side . 'Alt' ] ?? '' );
 	if ( $id && wp_attachment_is_image( $id ) ) {
@@ -22,7 +22,7 @@ $anypress_blocks_ba_image = static function ( $side, $class ) use ( $attributes 
 			'large',
 			false,
 			array(
-				'class'   => $class,
+				'class'   => $class_name,
 				'alt'     => $alt,
 				'loading' => 'lazy',
 				'sizes'   => '(max-width: 1200px) 100vw, 1200px',
@@ -30,7 +30,7 @@ $anypress_blocks_ba_image = static function ( $side, $class ) use ( $attributes 
 		);
 	}
 	$url = (string) ( $attributes[ $side . 'Url' ] ?? '' );
-	return '' === $url ? '' : sprintf( '<img class="%s" src="%s" alt="%s" loading="lazy" decoding="async" />', esc_attr( $class ), esc_url( $url ), esc_attr( $alt ) );
+	return '' === $url ? '' : sprintf( '<img class="%s" src="%s" alt="%s" loading="lazy" decoding="async" />', esc_attr( $class_name ), esc_url( $url ), esc_attr( $alt ) );
 };
 
 $anypress_blocks_ba_before = $anypress_blocks_ba_image( 'before', 'wp-block-anypress-before-after__before' );
