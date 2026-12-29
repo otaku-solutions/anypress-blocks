@@ -118,13 +118,22 @@ wp_interactivity_state(
 	)
 );
 
-$anypress_blocks_lf_wrapper = get_block_wrapper_attributes(
+$anypress_blocks_lf_wrapper    = get_block_wrapper_attributes(
 	array(
 		'data-wp-interactive' => 'anypress/location-finder',
 		'data-wp-context'     => wp_json_encode( $anypress_blocks_lf_context ),
 	)
 );
-$anypress_blocks_lf_first = $anypress_blocks_lf_context['places'][0];
+$anypress_blocks_lf_first      = $anypress_blocks_lf_context['places'][0];
+$anypress_blocks_lf_directions = static function ( $place ) {
+	return add_query_arg(
+		array(
+			'api'         => '1',
+			'destination' => rawurlencode( '' !== $place['address'] ? $place['address'] : $place['lat'] . ',' . $place['lon'] ),
+		),
+		'https://www.google.com/maps/dir/'
+	);
+};
 ?>
 <div <?php echo $anypress_blocks_lf_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<div class="wp-block-anypress-location-finder__panel">
@@ -155,9 +164,9 @@ $anypress_blocks_lf_first = $anypress_blocks_lf_context['places'][0];
 					<?php if ( '' !== preg_replace( '/[^0-9+]/', '', $anypress_blocks_lf_place['phone'] ) ) : ?>
 					<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $anypress_blocks_lf_place['phone'] ) ); ?>"><?php echo esc_html( $anypress_blocks_lf_place['phone'] ); ?></a>
 					<?php endif; ?>
-					<a href="<?php echo esc_url( add_query_arg( array( 'api' => '1', 'destination' => rawurlencode( '' !== $anypress_blocks_lf_place['address'] ? $anypress_blocks_lf_place['address'] : $anypress_blocks_lf_place['lat'] . ',' . $anypress_blocks_lf_place['lon'] ) ), 'https://www.google.com/maps/dir/' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'anypress-blocks' ); ?></a>
+					<a href="<?php echo esc_url( $anypress_blocks_lf_directions( $anypress_blocks_lf_place ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'anypress-blocks' ); ?></a>
 					<?php if ( '' !== $anypress_blocks_lf_place['url'] ) : ?>
-					<?php /* translators: %s: a location's name. */ ?>
+						<?php /* translators: %s: a location's name. */ ?>
 					<a href="<?php echo esc_url( $anypress_blocks_lf_place['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'About %s', 'anypress-blocks' ), $anypress_blocks_lf_place['name'] ) ); ?>"><?php esc_html_e( 'Location page', 'anypress-blocks' ); ?></a>
 					<?php endif; ?>
 				</p>

@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 $anypress_blocks_age_min = max( 13, min( 25, (int) ( $attributes['minAge'] ?? 21 ) ) );
 /* translators: %d: the minimum age, such as 21. */
-$anypress_blocks_age_yes = '' !== ( $attributes['yesLabel'] ?? '' ) ? $attributes['yesLabel'] : sprintf( __( 'Yes, I am %d or over', 'anypress-blocks' ), $anypress_blocks_age_min );
-$anypress_blocks_age_no  = '' !== ( $attributes['noLabel'] ?? '' ) ? $attributes['noLabel'] : __( 'No', 'anypress-blocks' );
+$anypress_blocks_age_yes  = '' !== ( $attributes['yesLabel'] ?? '' ) ? $attributes['yesLabel'] : sprintf( __( 'Yes, I am %d or over', 'anypress-blocks' ), $anypress_blocks_age_min );
+$anypress_blocks_age_no   = '' !== ( $attributes['noLabel'] ?? '' ) ? $attributes['noLabel'] : __( 'No', 'anypress-blocks' );
 $anypress_blocks_age_body = $content;
 if ( '' === trim( wp_strip_all_tags( $anypress_blocks_age_body ) ) ) {
 	/* translators: %d: the minimum age, such as 21. */

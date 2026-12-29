@@ -12,7 +12,7 @@ A WordPress plugin of interactive blocks, installed on every AnyPress store and 
 
 ## Building and testing
 
-Node 22+: `cd tests && npm ci && npm run check`. It must pass before pushing; CI runs the same check plus `php -l` on PHP 7.4. Add a check to `tests/blocks-check.mjs` for every new block and every behaviour you add, clicked through in a real browser at desktop and phone width.
+Node 22+: `cd tests && npm ci && npm run check`. It must pass before pushing; CI runs the same check plus `php -l` on PHP 7.4, WordPress Coding Standards and PHPStan (`cd tools/qa && composer install`, then `composer phpcs` and `composer stan`; `phpcs.xml.dist`, `phpstan.neon.dist`). Add a check to `tests/blocks-check.mjs` for every new block and every behaviour you add, clicked through in a real browser at desktop and phone width.
 
 ## Releasing
 

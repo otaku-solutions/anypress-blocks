@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<ruleset name="AnyPress Blocks">
+	<description>WordPress Coding Standards for AnyPress Blocks, as wordpress.org reviewers read them: security, translation, layout and PHP 7.4 compatibility.</description>
+
+	<file>anypress-blocks.php</file>
+	<file>includes</file>
+	<file>blocks</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg value="ps"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.8"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- index.asset.php and view.asset.php are WordPress's own names for a script's dependency list (wp-scripts writes the same). -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>*.asset.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.FileComment.Missing">
+		<exclude-pattern>*.asset.php</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="anypress-blocks"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="anypress_blocks"/>
+				<element value="ANYPRESS_BLOCKS"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

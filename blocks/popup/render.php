@@ -41,12 +41,12 @@ foreach ( array( 'top', 'right' ) as $anypress_blocks_popup_side ) {
 
 $anypress_blocks_popup_wrapper = get_block_wrapper_attributes(
 	array(
-		'style'                    => $anypress_blocks_popup_vars,
-		'id'                       => $anypress_blocks_popup_id,
-		'class'                    => "is-size-{$anypress_blocks_popup_size} is-position-{$anypress_blocks_popup_position}",
-		'aria-label'               => $anypress_blocks_popup_label,
-		'data-wp-interactive'      => 'anypress/popup',
-		'data-wp-context'          => wp_json_encode(
+		'style'                      => $anypress_blocks_popup_vars,
+		'id'                         => $anypress_blocks_popup_id,
+		'class'                      => "is-size-{$anypress_blocks_popup_size} is-position-{$anypress_blocks_popup_position}",
+		'aria-label'                 => $anypress_blocks_popup_label,
+		'data-wp-interactive'        => 'anypress/popup',
+		'data-wp-context'            => wp_json_encode(
 			array(
 				'trigger'   => $anypress_blocks_popup_trigger,
 				'delay'     => max( 0, (float) ( $attributes['delay'] ?? 5 ) ),
@@ -54,9 +54,9 @@ $anypress_blocks_popup_wrapper = get_block_wrapper_attributes(
 				'showAgain' => max( 0, (int) ( $attributes['showAgainDays'] ?? 7 ) ),
 			)
 		),
-		'data-wp-init'             => 'callbacks.setUp',
-		'data-wp-on-async--close'        => 'actions.remember',
-		'data-wp-on--click'        => 'actions.closeOutside',
+		'data-wp-init'               => 'callbacks.setUp',
+		'data-wp-on-async--close'    => 'actions.remember',
+		'data-wp-on--click'          => 'actions.closeOutside',
 		'data-wp-on-document--click' => 'actions.openFromLink',
 	)
 );
